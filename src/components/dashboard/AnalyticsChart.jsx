@@ -97,7 +97,7 @@ export default function AnalyticsChart() {
             );
           })}
           <path d={area} fill="url(#chartGrad)" opacity="0.35" />
-          <path d={line} fill="none" stroke="#3355FF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={line} fill="none" stroke="#F59E0B" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           {hover !== null && (
             <line
               x1={h[0]}
@@ -115,7 +115,7 @@ export default function AnalyticsChart() {
               cx={p[0]}
               cy={p[1]}
               r={hover === i ? 5 : 0}
-              fill="#3355FF"
+              fill="#F59E0B"
               stroke="var(--surface)"
               strokeWidth="2"
               style={{ transition: 'r .12s ease' }}
@@ -139,8 +139,8 @@ export default function AnalyticsChart() {
           })}
           <defs>
             <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3355FF" />
-              <stop offset="100%" stopColor="#3355FF" stopOpacity="0" />
+              <stop offset="0%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>

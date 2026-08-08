@@ -12,7 +12,7 @@ export default function CollectionArticles({ collection, onBack, onOpenPost }) {
         <ChevronLeftIcon width="14" height="14" /> Collections
       </button>
       <PageHeader title={collection.t} desc={collection.d} />
-      <div className="grid grid-cols-3 gap-[18px] pb-10 lg:grid-cols-2 md:grid-cols-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px] pb-10">
         {collection.articles.map((a, i) => (
           <SolutionCard
             key={a.id + i}

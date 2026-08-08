@@ -6,7 +6,7 @@ export default function Dashboard({ dark, onToggleDark }) {
     <>
       <DashHead title="Welcome back, Maya" dark={dark} onToggleDark={onToggleDark} />
 
-      <div className="grid grid-cols-4 gap-4 mb-9 lg:grid-cols-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-9 lg:grid-cols-2">
         {stats.map((s) => (
           <StatCard key={s.l} label={s.l} value={s.v} delta={s.d} color={s.c} icon={s.icon} />
         ))}
@@ -14,7 +14,7 @@ export default function Dashboard({ dark, onToggleDark }) {
 
       <AnalyticsChart />
 
-      <div className="grid grid-cols-[1.6fr_1fr] gap-[22px] mt-9 lg:grid-cols-1">
+      <div className="grid grid-cols-1 gap-[22px] mt-9 lg:grid-cols-[1.6fr_1fr]">
         <div>
           <div className="flex items-end justify-between gap-5 mb-[26px]">
             <h2 style={{ fontSize: 17 }} className="font-display text-[25px] font-semibold tracking-[-0.01em]">

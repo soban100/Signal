@@ -37,7 +37,7 @@ export default function Footer({ tagline, brand = 'Signal', copyright, rightText
   };
   return (
     <footer>
-      <div className="grid grid-cols-[1.6fr_repeat(4,1fr)] gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)] gap-6">
         <div>
           <div className="flex items-center gap-2.5 font-display font-bold text-[17px] mb-3">
             <Logo size={28} /> {brand}

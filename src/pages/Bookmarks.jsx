@@ -18,7 +18,7 @@ export default function Bookmarks({ onOpenPost }) {
         action={<Button>Clear all</Button>}
       />
       <FilterBar options={bookmarkFilters} active={active} onChange={setActive} />
-      <div className="grid grid-cols-3 gap-[18px] pb-10 lg:grid-cols-2 md:grid-cols-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px] pb-10">
         {shown.map((s, i) => (
           <SolutionCard
             key={s.title + i}

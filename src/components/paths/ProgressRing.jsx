@@ -19,9 +19,9 @@ export default function ProgressRing({ percent = 38, label = 'complete', size = 
       />
       <defs>
         <linearGradient id="pg2" x1="0" x2="1">
-          <stop offset="0" stopColor="#3355FF" />
-          <stop offset="0.5" stopColor="#7C5CFF" />
-          <stop offset="1" stopColor="#22D3EE" />
+          <stop offset="0" stopColor="#F59E0B" />
+          <stop offset="0.5" stopColor="#F97316" />
+          <stop offset="1" stopColor="#EC4899" />
         </linearGradient>
       </defs>
       <text x="75" y="70" textAnchor="middle" fontFamily="Space Grotesk" fontSize="26" fontWeight="700" fill="var(--ink)">

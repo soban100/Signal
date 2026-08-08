@@ -3,7 +3,7 @@ import ProgressRing from './ProgressRing';
 
 export default function PathHero({ eyebrow, title, description, stats, percent, label }) {
   return (
-    <div className="flex gap-9 py-9 pb-11 items-center">
+    <div className="flex flex-col sm:flex-row gap-8 sm:gap-9 py-9 pb-11 items-center">
       <div className="flex-1">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="font-display text-[34px] font-bold tracking-[-0.015em]">{title}</h1>

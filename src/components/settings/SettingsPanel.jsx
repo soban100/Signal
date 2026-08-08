@@ -150,13 +150,13 @@ export default function SettingsPanel({ dark, onToggleDark }) {
       </div>
 
       <div className="grid gap-6 md:grid-cols-[200px_1fr]">
-        <aside className="flex flex-col gap-1">
+        <aside className="flex flex-row gap-1 overflow-x-auto pb-1 md:flex-col md:pb-0 md:overflow-visible">
           {SECTIONS.map((s) => {
             const Icon = s.icon;
             return (
               <button
                 key={s.id}
-                className={`flex items-center gap-3 w-full px-3 py-2 rounded-s text-left text-[13px] text-ink-2 transition-colors duration-150 hover:bg-border-soft hover:text-ink [&_span]:flex [&_span]:flex-col [&_span]:gap-0.5 [&_b]:text-[13px] [&_small]:text-[11px] [&_small]:text-ink-3${section === s.id ? ' bg-blue-50 text-blue-700 hover:bg-blue-50 hover:text-blue-700 font-semibold' : ''}`}
+                className={`flex items-center gap-3 px-3 py-2 rounded-s text-left text-[13px] text-ink-2 whitespace-nowrap transition-colors duration-150 hover:bg-border-soft hover:text-ink [&_span]:flex [&_span]:flex-col [&_span]:gap-0.5 [&_b]:text-[13px] [&_small]:text-[11px] [&_small]:text-ink-3${section === s.id ? ' bg-blue-50 text-blue-700 hover:bg-blue-50 hover:text-blue-700 font-semibold' : ''}`}
                 onClick={() => setSection(s.id)}
               >
                 <Icon size="16" />

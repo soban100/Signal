@@ -4,7 +4,7 @@ import Button from '../ui/Button';
 
 export default function ProblemOfTheDay({ title, description, eyebrow, tags, cta, onAttempt }) {
   return (
-    <div className="grid grid-cols-[1.1fr_1fr] rounded-l overflow-hidden border border-border bg-surface shadow-m md:grid-cols-1">
+    <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] rounded-l overflow-hidden border border-border bg-surface shadow-m">
       <div className="p-[38px] flex flex-col justify-center">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h3 className="font-display text-[26px] font-semibold my-3 tracking-[-.01em]">{title}</h3>
@@ -24,8 +24,8 @@ export default function ProblemOfTheDay({ title, description, eyebrow, tags, cta
         <svg className="w-[82%] opacity-95" viewBox="0 0 300 200">
           <defs>
             <linearGradient id="pg" x1="0" x2="1">
-              <stop offset="0" stopColor="#3355FF" />
-              <stop offset="1" stopColor="#22D3EE" />
+              <stop offset="0" stopColor="#F59E0B" />
+              <stop offset="1" stopColor="#EC4899" />
             </linearGradient>
           </defs>
           <circle cx="60" cy="100" r="30" fill="none" stroke="url(#pg)" strokeWidth="2" opacity=".8" />
@@ -38,9 +38,9 @@ export default function ProblemOfTheDay({ title, description, eyebrow, tags, cta
             fill="none"
             strokeDasharray="4 4"
           />
-          <circle cx="60" cy="100" r="4" fill="#22D3EE" />
-          <circle cx="150" cy="60" r="4" fill="#7C5CFF" />
-          <circle cx="230" cy="130" r="4" fill="#3355FF" />
+          <circle cx="60" cy="100" r="4" fill="#EC4899" />
+          <circle cx="150" cy="60" r="4" fill="#F97316" />
+          <circle cx="230" cy="130" r="4" fill="#F59E0B" />
         </svg>
       </div>
     </div>

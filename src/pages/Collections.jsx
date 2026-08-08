@@ -26,7 +26,7 @@ export default function Collections({ onOpenPost }) {
         desc="Organize the solutions worth keeping"
         action={<Button variant="grad">+ New collection</Button>}
       />
-      <div className="grid grid-cols-4 gap-[14px] lg:grid-cols-2 md:grid-cols-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[14px]">
         {collections.map((c) => (
           <TopicCard key={c.id} topic={c} onClick={() => navigate(`/collections/${c.id}`)} />
         ))}

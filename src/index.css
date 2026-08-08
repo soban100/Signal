@@ -2,18 +2,18 @@
 
 /* ============ TOKENS ============ */
 :root{
-  --blue-600:#3355FF; --blue-700:#2540D9; --blue-50:#EEF1FF;
-  --violet:#7C5CFF; --cyan:#22D3EE;
-  --bg:#F6F7FB; --surface:#FFFFFF; --surface-2:#FBFBFE;
-  --border:#E7E9F2; --border-soft:#EFF1F7;
-  --ink:#12131A; --ink-2:#4C4F5F; --ink-3:#8A8DA0;
+  --blue-600:#F59E0B; --blue-700:#C47F08; --blue-50:#FEF1DC;
+  --violet:#F97316; --cyan:#EC4899;
+  --bg:#F7F5F1; --surface:#FFFFFF; --surface-2:#FBF9F4;
+  --border:#E9E4DA; --border-soft:#F1EEE6;
+  --ink:#1B1916; --ink-2:#514C43; --ink-3:#8F887C;
   --success:#1FAE64; --success-bg:#E8F9F0;
-  --warning:#E38A1F; --warning-bg:#FCF3E4;
+  --warning:#EA580C; --warning-bg:#FDF0E5;
   --danger:#E24B4B; --danger-bg:#FBEAEA;
   --radius-s:10px; --radius-m:16px; --radius-l:22px;
-  --shadow-s: 0 1px 2px rgba(18,19,26,.04), 0 1px 1px rgba(18,19,26,.03);
-  --shadow-m: 0 8px 24px rgba(18,19,26,.06), 0 2px 6px rgba(18,19,26,.04);
-  --shadow-l: 0 24px 60px rgba(18,19,26,.12), 0 8px 20px rgba(18,19,26,.06);
+  --shadow-s: 0 1px 2px rgba(27,25,22,.04), 0 1px 1px rgba(27,25,22,.03);
+  --shadow-m: 0 8px 24px rgba(27,25,22,.06), 0 2px 6px rgba(27,25,22,.04);
+  --shadow-l: 0 24px 60px rgba(27,25,22,.12), 0 8px 20px rgba(27,25,22,.06);
   --font-display:'Space Grotesk', sans-serif;
   --font-body:'Inter', sans-serif;
   --font-mono:'JetBrains Mono', monospace;
@@ -21,14 +21,14 @@
 }
 html.dark{
   color-scheme: dark;
-  --bg:#0B0D14; --surface:#12141C; --surface-2:#161923;
-  --border:#22252F; --border-soft:#1B1D27;
-  --ink:#F1F2F6; --ink-2:#B4B7C6; --ink-3:#71748A;
+  --bg:#0B1020; --surface:#121830; --surface-2:#161E38;
+  --border:#232C4A; --border-soft:#1B2340;
+  --ink:#F1F3F9; --ink-2:#B3BACF; --ink-3:#737B97;
   --success:#34D188; --success-bg:#0F2A20;
-  --warning:#F5A73C; --warning-bg:#2E2313;
+  --warning:#FB923C; --warning-bg:#2A1E10;
   --danger:#F1685F; --danger-bg:#2E1717;
-  --blue-50:#151A33;
-  --blue-700:#A9B8FF;
+  --blue-50:#33290F;
+  --blue-700:#FBBF24;
   --shadow-s: 0 1px 2px rgba(0,0,0,.4);
   --shadow-m: 0 8px 24px rgba(0,0,0,.45);
   --shadow-l: 0 24px 60px rgba(0,0,0,.55);
@@ -48,6 +48,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after{
 }
 
 html.compact-density .px-7{ padding-left: 18px; padding-right: 18px; }
+html.compact-density .md\:px-7{ padding-left: 18px; padding-right: 18px; }
 html.compact-density .py-\[52px\]{ padding-top: 34px; padding-bottom: 34px; }
 html.compact-density .p-5{ padding: 16px; }
 html.compact-density .p-6{ padding: 18px; }

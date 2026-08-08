@@ -46,19 +46,19 @@ export default function Profile({ onOpenPost }) {
       <div className="h-[172px] rounded-l relative overflow-hidden border border-border bg-surface">
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(120deg,#3355FF2b,#7C5CFF3d,#22D3EE2b)' }}
+          style={{ background: 'linear-gradient(120deg,#F59E0B2b,#F973163d,#EC48992b)' }}
         />
         <div
           className="absolute -top-16 -right-10 w-64 h-64 rounded-full opacity-30"
-          style={{ background: 'radial-gradient(circle,#7C5CFF59,transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle,#F9731659,transparent 70%)' }}
         />
         <div
           className="absolute -bottom-28 left-1/4 w-72 h-72 rounded-full opacity-25"
-          style={{ background: 'radial-gradient(circle,#22D3EE59,transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle,#EC489959,transparent 70%)' }}
         />
         <div
           className="absolute -bottom-20 right-1/3 w-56 h-56 rounded-full opacity-20"
-          style={{ background: 'radial-gradient(circle,#3355FF59,transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle,#F59E0B59,transparent 70%)' }}
         />
         <div
           className="absolute inset-x-0 bottom-0 h-[72px]"
@@ -119,7 +119,7 @@ export default function Profile({ onOpenPost }) {
         </a>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mt-7 lg:grid-cols-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-7 lg:grid-cols-2">
         {profile.stats.map((s) => (
           <div
             key={s.l}
@@ -132,11 +132,11 @@ export default function Profile({ onOpenPost }) {
         ))}
       </div>
 
-      <div className="flex items-center gap-1.5 mt-8">
+      <div className="flex items-center gap-1.5 mt-8 overflow-x-auto pb-1 -mb-1">
         {tabs.map((t) => (
           <button
             key={t.id}
-            className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-[transform,background-color,color] ease-out duration-150 active:scale-95 active:duration-75${
+            className={`px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-[transform,background-color,color] ease-out duration-150 active:scale-95 active:duration-75${
               tab === t.id
                 ? ' bg-ink text-bg'
                 : ' bg-surface border border-border text-ink-2 hover:border-ink-3'
@@ -149,7 +149,7 @@ export default function Profile({ onOpenPost }) {
       </div>
 
       {tab === 'solutions' && (
-        <div className="grid grid-cols-3 gap-[18px] mt-5 lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px] mt-5">
           {trending.map((s, i) => (
             <SolutionCard key={s.title} solution={s} index={i} onClick={() => onOpenPost?.(s.id)} />
           ))}
@@ -157,7 +157,7 @@ export default function Profile({ onOpenPost }) {
       )}
 
       {tab === 'collections' && (
-        <div className="grid grid-cols-4 gap-3.5 mt-5 lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 mt-5">
           {collections.map((c) => (
             <TopicCard key={c.id} topic={c} onClick={() => navigate(`/collections/${c.id}`)} />
           ))}
@@ -184,7 +184,7 @@ export default function Profile({ onOpenPost }) {
       {tab === 'settings' && <SettingsPanel />}
 
       {tab === 'about' && (
-        <div className="grid grid-cols-[1.6fr_1fr] gap-5 mt-5 lg:grid-cols-1">
+        <div className="grid grid-cols-1 gap-5 mt-5 lg:grid-cols-[1.6fr_1fr]">
           <div className="bg-surface border border-border rounded-m p-6">
             <h3 className="font-display text-[16px] font-bold mb-3">About</h3>
             <p className="text-[14px] text-ink-2 leading-[1.75]">

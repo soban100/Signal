@@ -189,7 +189,7 @@ export default function AdminLayout() {
           ))}
         </div>
 
-        <div className="p-6 lg:p-8">
+        <div className="p-4 md:p-6 lg:p-8">
           <div className="flex justify-end mb-5 gap-2">
             <ThemeToggle />
             <a

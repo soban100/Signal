@@ -42,12 +42,12 @@ export const pageTabs = [
 /* ============ HOME ============ */
 
 export const topics = [
-  { id: 'frontend', c: '#3355FF', t: 'Frontend Engineering', d: 'Component architecture, performance, state', n: '842 articles', f: '12.4k', famous: true },
-  { id: 'backend', c: '#7C5CFF', t: 'Systems & Backend', d: 'APIs, databases, distributed systems', n: '1.1k articles', f: '18.9k', famous: true },
+  { id: 'frontend', c: '#F59E0B', t: 'Frontend Engineering', d: 'Component architecture, performance, state', n: '842 articles', f: '12.4k', famous: true },
+  { id: 'backend', c: '#F97316', t: 'Systems & Backend', d: 'APIs, databases, distributed systems', n: '1.1k articles', f: '18.9k', famous: true },
   { id: 'career', c: '#22B573', t: 'Career & Growth', d: 'Interviews, promotion, negotiation', n: '510 articles', f: '22.1k', famous: true },
   { id: 'ai-llm', c: '#E24B4B', t: 'AI & LLM Engineering', d: 'Prompt patterns, fine-tuning, evals, agents', n: '1.9k articles', f: '31.2k', famous: true },
-  { id: 'databases', c: '#22D3EE', t: 'Database Engineering', d: 'Postgres internals, indexing, replication', n: '387 articles', f: '6.3k', isNew: true },
-  { id: 'cloud', c: '#E38A1F', t: 'Cloud & DevOps', d: 'Infra as code, CI/CD, observability', n: '294 articles', f: '4.1k', isNew: true },
+  { id: 'databases', c: '#EC4899', t: 'Database Engineering', d: 'Postgres internals, indexing, replication', n: '387 articles', f: '6.3k', isNew: true },
+  { id: 'cloud', c: '#C2410C', t: 'Cloud & DevOps', d: 'Infra as code, CI/CD, observability', n: '294 articles', f: '4.1k', isNew: true },
   { id: 'mobile', c: '#FF6B9D', t: 'Mobile Development', d: 'Swift, Kotlin, React Native, offline-first', n: '176 articles', f: '2.2k', isNew: true },
   { id: 'security', c: '#0FBF8F', t: 'Security & Privacy', d: 'Auth, threat modeling, OWASP basics', n: '143 articles', f: '1.9k', isNew: true },
 ];
@@ -108,12 +108,12 @@ export const discussions = [
 ];
 
 export const grads = [
-  ['#3355FF', '#7C5CFF'],
-  ['#7C5CFF', '#22D3EE'],
-  ['#22B573', '#3355FF'],
-  ['#E38A1F', '#E24B4B'],
-  ['#22D3EE', '#3355FF'],
-  ['#7C5CFF', '#22B573'],
+  ['#F59E0B', '#F97316'],
+  ['#F97316', '#EC4899'],
+  ['#22B573', '#F59E0B'],
+  ['#C2410C', '#E24B4B'],
+  ['#EC4899', '#F59E0B'],
+  ['#F97316', '#22B573'],
 ];
 
 export const heroChips = [
@@ -172,7 +172,7 @@ export const bookmarkFilters = ['All', 'Frontend', 'Backend', 'Career', 'Databas
 export const collections = [
   {
     id: 'sys-design',
-    c: '#3355FF',
+    c: '#F59E0B',
     t: 'System Design Fundamentals',
     d: '12 saved solutions on scaling, caching and consistency',
     n: '12 articles',
@@ -184,7 +184,7 @@ export const collections = [
   },
   {
     id: 'react-perf',
-    c: '#7C5CFF',
+    c: '#F97316',
     t: 'React Performance',
     d: 'Everything I save about renders, memo and profiling',
     n: '8 articles',
@@ -208,7 +208,7 @@ export const collections = [
   },
   {
     id: 'devops',
-    c: '#E38A1F',
+    c: '#C2410C',
     t: 'DevOps Playbooks',
     d: 'Deploys, incidents and the runbooks that save the night',
     n: '6 articles',
@@ -510,10 +510,10 @@ export const topTags = ['react', 'system-design', 'postgres', 'career', 'typescr
 /* ============ DASHBOARD ============ */
 
 export const stats = [
-  { l: 'Articles read', v: '142', d: '+18 this month', c: '#3355FF', icon: '📖' },
-  { l: 'Solutions saved', v: '37', d: '+6 this month', c: '#7C5CFF', icon: '🔖' },
+  { l: 'Articles read', v: '142', d: '+18 this month', c: '#F59E0B', icon: '📖' },
+  { l: 'Solutions saved', v: '37', d: '+6 this month', c: '#F97316', icon: '🔖' },
   { l: 'Learning streak', v: '23 days', d: 'Personal best', c: '#22B573', icon: '🔥' },
-  { l: 'Contributions', v: '8', d: '+2 this month', c: '#E38A1F', icon: '✍️' },
+  { l: 'Contributions', v: '8', d: '+2 this month', c: '#C2410C', icon: '✍️' },
 ];
 
 export const learningProgress = [
@@ -924,3 +924,53 @@ export const infoPages = {
     ],
   },
 };
+
+/* ============ POTD ANSWERS ============ */
+
+export const potdAnswers = [
+  {
+    id: 'a1',
+    author: 'Rhea Kapoor',
+    role: 'Staff Engineer · Systems',
+    time: '2h ago',
+    votes: 128,
+    best: true,
+    body: 'You are looking at a classic read-through cache stampede with a stale-write window. Staging worked because traffic was serial; production is concurrent.\n\nThe race: two requests miss, both read from the DB, both populate the cache. A third request reads the old value right in the gap, or an expired TTL lets a reader through while a writer is mid-flight. The junior engineer\'s fix fails because they only invalidated on write — invalidation alone leaves the read path racing.\n\nThe two fixes that actually hold:\n\n1. Single-flight population: only one request fetches from the DB on a miss; the rest wait on the same promise. This collapses the stampede and makes the cache the single writer.\n2. Locked reads (a "read-your-writes" barrier): readers that detect an in-flight refresh wait for it instead of returning the stale value.\n\nIf you also need freshness under heavy write skew, version keys: cache value as {v: seq, data}, and readers refuse any v older than the last committed write they can observe.',
+  },
+  {
+    id: 'a2',
+    author: 'Devon Cole',
+    role: 'Principal Engineer · Data Infra',
+    time: '5h ago',
+    votes: 96,
+    best: false,
+    body: 'The shortest diagnosis: your cache has no notion of freshness, so it happily serves a stale value the instant a write commits elsewhere.\n\nMinimal fix, in order of complexity:\n\n- TTL with jitter so the whole fleet does not expire at once.\n- On write, bump a generation counter and include it in the key (cache:v17). Readers doing read-your-writes look up by the generation they expect.\n- Only then add single-flight, because without it your 10x traffic just turns one stale read into ten simultaneous DB calls.\n\nWrite-through with a durable log beats cache-aside here: every write goes to the log, the cache subscribes, and the "source of truth" is a replayable stream instead of a mutable DB row.',
+  },
+  {
+    id: 'a3',
+    author: 'Priya Nair',
+    role: 'Senior Backend Engineer',
+    time: '9h ago',
+    votes: 71,
+    best: false,
+    body: 'Everyone is answering "what race", so let me answer "why staging was clean": your staging environment had one replica. A single process means the cache read and the DB write are serialized in the same heap, so the window never opened. Production has N replicas — each has its own local state, and they do not coordinate.\n\nReproduce it in staging by running two replicas and a script that writes every 50ms while readers hammer the key. You will see the stale window within minutes.\n\nThen fix with single-flight + read-your-writes as the other answers say. Also add a metric: "stale reads served" — you cannot fix what you cannot measure.',
+  },
+  {
+    id: 'a4',
+    author: 'Tomás Rivera',
+    role: 'Backend Engineer',
+    time: '1d ago',
+    votes: 54,
+    best: false,
+    body: 'A pragmatic answer from someone who has lived this: accept eventual consistency for the 99.9% and make the stale window tiny.\n\n- TTL: 30s with ±10s jitter.\n- Background refresh: a single sweeper warms the key 5s before expiry instead of letting readers do it.\n- Invalidation on write: delete, not overwrite. Overwriting can re-order older data after newer data.\n\nYou will still have a 5–50ms window under extreme skew. If your product can tolerate that (most can — it is prices, not balances), ship it and move on. If not, you need the versioned read-your-writes design.',
+  },
+  {
+    id: 'a5',
+    author: 'Maya Lindqvist',
+    role: 'Systems Engineer',
+    time: '1d ago',
+    votes: 23,
+    best: false,
+    body: 'Nobody mentioned the cheapest check: is the cache even your bottleneck? Profile first.\n\nIf the DB read is 2ms and the cache hit is 0.5ms, a 25% hit rate is fine — add an index, not a cache. The bug here is interesting, but the fix you ship should be the one that keeps prices fresh, not the one that is elegant. Single-flight is worth it; distributed locking around a per-key cache write is over-engineering for most teams.',
+  },
+];

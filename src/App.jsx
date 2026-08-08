@@ -5,6 +5,7 @@ import { useTheme } from './theme';
 import { readStack } from './components/layout/EscapeBack';
 import EscapeBack from './components/layout/EscapeBack';
 import { Rail, Shell, Topbar } from './components';
+import MobileMenu from './components/layout/MobileMenu';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
 import Topics from './pages/Topics';
@@ -24,6 +25,7 @@ import WriterStudio from './pages/WriterStudio';
 import Blog from './pages/Blog';
 import Policy from './pages/Policy';
 import InfoPage from './pages/InfoPage';
+import PotdPage from './pages/PotdPage';
 import Settings from './pages/Settings';
 import AdminLayout from './pages/admin/AdminLayout';
 import Overview from './pages/admin/Overview';
@@ -38,6 +40,8 @@ import ProblemOfTheDayAdmin from './pages/admin/ProblemOfTheDayAdmin';
 import PolicyAdmin from './pages/admin/PolicyAdmin';
 import UsersAdmin from './pages/admin/UsersAdmin';
 import SettingsAdmin from './pages/admin/SettingsAdmin';
+import NotFound from './pages/NotFound';
+import { applyMeta, resolveSeo } from './seo';
 import AnnouncementBanner from './components/admin/AnnouncementBanner';
 
 const pageRoutes = {
@@ -61,12 +65,17 @@ const pageRoutes = {
 export default function App() {
   const { dark, toggleDark } = useTheme();
   const [railOpen, setRailOpen] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const page = location.pathname === '/' ? 'home' : location.pathname.split('/')[1] || 'home';
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    setMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -86,6 +95,20 @@ export default function App() {
   };
 
   const openPost = (id) => navigate(`/blog/${encodeURIComponent(id)}`);
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/admin')) {
+      applyMeta({
+        title: 'Admin — Signal',
+        description: 'Signal admin panel.',
+        path: location.pathname,
+        noindex: true,
+      });
+      return;
+    }
+    const meta = resolveSeo(location.pathname, location.search);
+    applyMeta(meta);
+  }, [location.pathname, location.search]);
 
   if (location.pathname.startsWith('/admin')) {
     return (
@@ -125,8 +148,10 @@ export default function App() {
           onNavigate={navigateTo}
           dark={dark}
           onToggleDark={toggleDark}
+          onMenuToggle={() => setMenuOpen(true)}
         />
-        <div key={location.pathname} className="px-7 pb-[90px] animate-[pageIn_.35s_ease]">
+        <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} page={page} onNavigate={navigateTo} />
+        <div key={location.pathname} className="px-4 md:px-7 pb-[90px] animate-[pageIn_.35s_ease]">
           <Routes>
             <Route path="/" element={<Home onOpenPost={openPost} />} />
             <Route path="/explore" element={<Explore onOpenPost={openPost} />} />
@@ -134,6 +159,7 @@ export default function App() {
             <Route path="/topics/:topicId" element={<TopicDetail onOpenPost={openPost} />} />
             <Route path="/article" element={<Article />} />
             <Route path="/search" element={<Search onOpenPost={openPost} />} />
+            <Route path="/potd" element={<PotdPage />} />
             <Route path="/paths" element={<Paths />} />
             <Route path="/paths/:collectionId" element={<Paths />} />
             <Route path="/paths/:collectionId/:moduleTitle" element={<Paths />} />
@@ -159,7 +185,7 @@ export default function App() {
             <Route path="/studio" element={<WriterStudio />} />
             <Route path="/settings" element={<Settings dark={dark} onToggleDark={toggleDark} />} />
             <Route path="/blog/:postId" element={<Blog />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </div>

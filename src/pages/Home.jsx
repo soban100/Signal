@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import {
   authors,
   discussions,
@@ -39,6 +40,7 @@ const homeSections = [
 ];
 
 export default function Home({ onOpenPost }) {
+  const navigate = useNavigate();
   const home = adminHome() || {};
   const { eyebrow, title, subtitle } = home.hero || {};
   const potdOverride = home.potd || {};
@@ -56,9 +58,9 @@ export default function Home({ onOpenPost }) {
           link="#"
           linkLabel="Browse all topics"
         />
-        <div className="grid grid-cols-4 gap-3.5 lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
           {topics.map((t) => (
-            <TopicCard key={t.t} topic={t} />
+            <TopicCard key={t.t} topic={t} onClick={() => navigate(`/topics/${t.id}`)} />
           ))}
         </div>
       </div>
@@ -70,7 +72,7 @@ export default function Home({ onOpenPost }) {
           link="#"
           linkLabel="See all"
         />
-        <div className="grid grid-cols-3 gap-[18px] relative z-[1] lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px] relative z-[1]">
           {trending.map((s, i) => (
             <SolutionCard
               key={s.title}
@@ -89,7 +91,7 @@ export default function Home({ onOpenPost }) {
           link="#"
           linkLabel="All paths"
         />
-        <div className="grid grid-cols-3 gap-[18px] lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px]">
           {paths.map((p) => (
             <PathCard key={p.t} path={p} />
           ))}
@@ -101,7 +103,7 @@ export default function Home({ onOpenPost }) {
           title="Popular authors"
           desc="People whose answers keep showing up when it matters"
         />
-        <div className="grid grid-cols-5 gap-3.5 lg:grid-cols-3 md:grid-cols-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
           {authors.map((a) => (
             <AuthorMini key={a.c} name={a.n} role={a.r} avatarText={a.c} />
           ))}
@@ -116,6 +118,7 @@ export default function Home({ onOpenPost }) {
           description={potdOverride.description || potd.description}
           tags={potdOverride.tags ? potdOverride.tags.split(',').map((t) => t.trim()) : potd.tags}
           cta={potdOverride.cta || potd.cta}
+          onAttempt={() => navigate('/potd')}
         />
       </div>
 

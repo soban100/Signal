@@ -31,7 +31,7 @@ export default function Explore({ onOpenPost }) {
       {shown.length === 0 ? (
         <p className="py-9 text-center text-ink-3 text-[13.5px] border border-dashed border-border rounded-[14px] mt-[18px]">No solutions match "{query}". Try a different search.</p>
       ) : (
-        <div className="grid grid-cols-3 gap-[18px] lg:grid-cols-2 md:grid-cols-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[18px]">
           {shown.map((s, i) => (
             <SolutionCard
               key={s.title + i}

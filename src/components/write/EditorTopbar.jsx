@@ -19,7 +19,11 @@ export default function EditorTopbar({
         <ArrowLeft size="16" />
       </button>
       <StatusPill status={status} />
-      {showCount && <WordCounter words={words} chars={chars} />}
+      {showCount && (
+        <span className="hidden sm:block">
+          <WordCounter words={words} chars={chars} />
+        </span>
+      )}
       {secondary && onSecondary && (
         <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-s text-[13px] text-ink-2 transition-colors duration-150 hover:bg-border-soft hover:text-ink" onClick={onSecondary}>
           {secondary}
