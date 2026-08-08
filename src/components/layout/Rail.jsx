@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { railSections } from '../../data';
 import { userProfile } from '../../userSettings';
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, FileIcon } from '../ui/Icons';
+import { ChevronDownIcon, ChevronLeftIcon, FileIcon } from '../ui/Icons';
 import Avatar from '../ui/Avatar';
 import Logo from '../ui/Logo';
 import {
@@ -112,8 +112,8 @@ export default function Rail({ page, onNavigate, onToggle, open = true }) {
 
   return (
     <aside className="sticky top-0 h-screen border-r border-border-soft bg-surface flex flex-col overflow-hidden z-40 max-md:hidden">
-      <div className="flex items-center gap-2.5 px-[18px] py-5 h-[72px] shrink-0">
-        <Logo />
+      <div className={`flex items-center h-[72px] shrink-0 transition-[padding,gap] duration-300 ease-in-out${open ? ' gap-2.5 px-[18px]' : ' gap-2 justify-center px-0'}`}>
+        <Logo size={open ? 34 : 24} />
         <span className={`font-display font-bold text-[18px] whitespace-nowrap transition-opacity duration-200${open ? ' opacity-100 duration-300 delay-75' : ' opacity-0 hidden'}`}>
           Signal
         </span>
@@ -125,7 +125,7 @@ export default function Rail({ page, onNavigate, onToggle, open = true }) {
           {open ? (
             <ChevronLeftIcon width="16" height="16" />
           ) : (
-            <ChevronRightIcon width="16" height="16" />
+            <span aria-hidden="true" className="text-[16px] font-bold leading-none select-none translate-x-[1px]">&gt;</span>
           )}
         </button>
       </div>

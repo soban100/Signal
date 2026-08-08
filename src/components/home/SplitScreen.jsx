@@ -37,7 +37,7 @@ export default function SplitScreen({ eyebrow = hero.eyebrow, title = hero.title
 
   return (
     <div className="grid md:grid-cols-2 border border-black/10 rounded-m overflow-hidden shadow-m">
-      <div className="bg-black text-white p-8 md:p-12 flex flex-col animate-[splitLeft_.9s_cubic-bezier(.4,0,.2,1)_forwards]">
+      <div className="min-w-0 bg-black text-white p-8 md:p-12 flex flex-col animate-[splitLeft_.9s_cubic-bezier(.4,0,.2,1)_forwards]">
         <div className="inline-flex items-center gap-2 py-1.5 pl-2 pr-3.5 rounded-full bg-white/10 border border-white/15 text-[12.5px] font-semibold text-white/90 self-start animate-[fadeIn_.6s_ease_.45s_both]">
           <span className="w-[7px] h-[7px] rounded-full bg-linear-to-r from-blue-600 via-violet to-cyan" /> {eyebrow}
         </div>
@@ -58,7 +58,7 @@ export default function SplitScreen({ eyebrow = hero.eyebrow, title = hero.title
             }}
           >
             <input
-              className="flex-1 bg-transparent text-white text-sm outline-none placeholder:text-white/40"
+              className="flex-1 min-w-0 bg-transparent text-white text-sm outline-none placeholder:text-white/40"
               placeholder={searchPlaceholder}
               value={value}
               onChange={(e) => setValue(e.target.value)}
@@ -81,7 +81,7 @@ export default function SplitScreen({ eyebrow = hero.eyebrow, title = hero.title
         </div>
       </div>
 
-      <div className="bg-black text-white p-8 md:p-12 flex flex-col animate-[splitRight_.9s_cubic-bezier(.4,0,.2,1)_forwards]">
+      <div className="min-w-0 bg-black text-white p-8 md:p-12 flex flex-col animate-[splitRight_.9s_cubic-bezier(.4,0,.2,1)_forwards]">
         <div className="font-mono text-[11px] tracking-[.09em] uppercase text-white/50 font-medium animate-[fadeIn_.6s_ease_.45s_both]">{whatsNewLabel}</div>
         <h2 className="font-display text-[22px] font-bold mt-2 animate-[fadeIn_.6s_ease_.55s_both]">{whatsNewHeading}</h2>
 
